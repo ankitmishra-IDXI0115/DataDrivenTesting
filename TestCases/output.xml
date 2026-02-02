@@ -1,0 +1,1078 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.14.0 on win32)" generated="2026-01-30T10:19:17.711457" rpa="false" schemaversion="5">
+<suite id="s1" name="Forex TestCases" source="C:\Users\Ankit.Mishra\Desktop\DataDrivenTesting\TestCases\Forex_TestCases.robot">
+<test id="s1-t1" name="Forex Flow With Data" line="36">
+<kw name="Open Browser To App" owner="forex_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:18.765449" level="INFO">Opening browser 'Chrome' to base url 'https://www.makemytrip.com/'.</msg>
+<arg>https://www.makemytrip.com/</arg>
+<arg>Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-30T10:19:18.765259" elapsed="2.208411"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.05s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-01-30T10:19:20.974090" elapsed="0.000519"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-01-30T10:19:20.974884" elapsed="1.247720"/>
+</kw>
+<status status="PASS" start="2026-01-30T10:19:18.764537" elapsed="3.458342"/>
+</kw>
+<kw name="Forex Flow">
+<kw name="Fetch Testdata By Id" owner="utils">
+<msg time="2026-01-30T10:19:22.237788" level="INFO">${forex} = {'TC_ID': 'TC01', 'Pincode': 110001, 'Currency': 'Euro', 'Mode': 'Card', 'Amount': 1000, 'Date': 'Mon Feb 09 2026'}</msg>
+<var>${forex}</var>
+<arg>${DEV_TD}${/}forex_data.xlsx</arg>
+<arg>${SHEET_NAME}</arg>
+<arg>${TC_ID}</arg>
+<status status="PASS" start="2026-01-30T10:19:22.224611" elapsed="0.013234"/>
+</kw>
+<kw name="Create Dict With Dot Access" owner="utils">
+<msg time="2026-01-30T10:19:22.238865" level="INFO">${my_dict} = {'TC_ID': 'TC01', 'Pincode': 110001, 'Currency': 'Euro', 'Mode': 'Card', 'Amount': 1000, 'Date': 'Mon Feb 09 2026'}</msg>
+<var>${my_dict}</var>
+<arg>${forex}</arg>
+<doc>Convert dictionary to object with dot notation access for Robot Framework</doc>
+<status status="PASS" start="2026-01-30T10:19:22.238190" elapsed="0.000776"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${my_dict}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-01-30T10:19:22.239299" elapsed="0.001310"/>
+</kw>
+<kw name="Minimize The Login and Bot PopUp and Click On Forex Icon" owner="forex_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${close_IconPath}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:22.241875" elapsed="0.630950"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:22.873493" level="INFO">Clicking element '//span[@data-cy="closeModal"]'.</msg>
+<arg>${close_IconPath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:22.873134" elapsed="0.543460"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${bot_close_icon}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:23.420165" elapsed="1.221421"/>
+</kw>
+<msg time="2026-01-30T10:19:24.641975" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${bot_close_icon}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-30T10:19:23.417306" elapsed="1.224754"/>
+</kw>
+<if>
+<branch type="IF" condition="${status}">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:24.643579" level="INFO">Clicking element '//img[contains(@src,'close-icon.png')]//parent::div'.</msg>
+<arg>${bot_close_icon}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:24.642812" elapsed="0.325429"/>
+</kw>
+<status status="PASS" start="2026-01-30T10:19:24.642351" elapsed="0.326053"/>
+</branch>
+<status status="PASS" start="2026-01-30T10:19:24.642269" elapsed="0.326263"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${forex_path}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:24.970705" elapsed="0.158744"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:25.131104" level="INFO">Clicking element '//li[@class="menu_Forex"]'.</msg>
+<arg>${forex_path}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:25.130196" elapsed="0.744335"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-01-30T10:19:28.875684" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-01-30T10:19:25.874899" elapsed="3.001062"/>
+</kw>
+<status status="PASS" start="2026-01-30T10:19:22.241216" elapsed="6.635341"/>
+</kw>
+<kw name="Enter Pincode Currency Mode of Forex and Amount" owner="forex_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${inputFromCity_path}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:28.882821" elapsed="1.095675"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:29.979552" level="INFO">Clicking element '//div[@class="sc-be91b02f-1 iWSwUv"]'.</msg>
+<arg>${inputFromCity_path}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:29.978982" elapsed="0.313971"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:30.296171" level="INFO">Typing text '110001' into text field '//div[@class="sc-61426e08-4 SUDWm"]//child::input'.</msg>
+<arg>${pincode_path}</arg>
+<arg>${data.Pincode}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:30.294095" elapsed="0.377262"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${currency_path}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:30.671830" elapsed="0.186572"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:30.859369" level="INFO">Clicking element '//div[@class="sc-fee2d5d5-1 ebfCkO"]'.</msg>
+<arg>${currency_path}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:30.858845" elapsed="0.335126"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${currency_listpath}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:31.194469" elapsed="0.147383"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:31.344142" level="INFO">Typing text 'Euro' into text field '//input[@class="sc-c38834c4-1 jBPFPQ"]'.</msg>
+<arg>${currency_listpath}</arg>
+<arg>${data.Currency}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:31.342284" elapsed="0.380108"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//div[normalize-space()='${data.Currency}']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:31.722850" elapsed="0.153402"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:31.878814" level="INFO">Clicking element 'xpath=//div[normalize-space()='Euro']'.</msg>
+<arg>xpath=//div[normalize-space()='${data.Currency}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:31.876846" elapsed="0.279647"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${buy_path}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:32.157153" elapsed="0.140465"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:32.298561" level="INFO">Clicking element '//div[@class="sc-5ef66fa7-2 ehUoHg"]'.</msg>
+<arg>${buy_path}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:32.298051" elapsed="0.249381"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${data.Mode}</arg>
+<arg>Card</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-01-30T10:19:32.549346" elapsed="0.002026"/>
+</kw>
+<msg time="2026-01-30T10:19:32.551647" level="INFO">${res} = True</msg>
+<var>${res}</var>
+<arg>Should Be Equal As Strings</arg>
+<arg>${data.Mode}</arg>
+<arg>Card</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-30T10:19:32.548250" elapsed="0.003470"/>
+</kw>
+<if>
+<branch type="IF" condition="${res}">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${currency_card}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:32.552371" elapsed="0.145743"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:32.699111" level="INFO">Clicking element '//div[@class="sc-5ef66fa7-4 kEFFLg"]'.</msg>
+<arg>${currency_card}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:32.698584" elapsed="0.247126"/>
+</kw>
+<status status="PASS" start="2026-01-30T10:19:32.551977" elapsed="0.393955"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${currency_notes}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-01-30T10:19:32.946446" elapsed="0.000101"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${currency_notes}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-30T10:19:32.946824" elapsed="0.000062"/>
+</kw>
+<status status="NOT RUN" start="2026-01-30T10:19:32.946068" elapsed="0.000913"/>
+</branch>
+<status status="PASS" start="2026-01-30T10:19:32.551908" elapsed="0.395165"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${amount_EntryField}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:32.947314" elapsed="0.161018"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:33.111365" level="INFO">Typing text '1000' into text field '//input[@class="sc-f244a537-0 haJlCg"]'.</msg>
+<arg>${amount_EntryField}</arg>
+<arg>${data.Amount}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:33.108866" elapsed="0.340625"/>
+</kw>
+<arg>${my_dict}</arg>
+<doc>This will click on the from city button and enter pincode, currency, mode of forex (notes/card), and amount, then click buy</doc>
+<status status="PASS" start="2026-01-30T10:19:28.881424" elapsed="4.568360"/>
+</kw>
+<kw name="Verify the input values for Pincode Currency Mode and Amount" owner="forex_keywords">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:33.603015" level="INFO">${pin} = 110001</msg>
+<var>${pin}</var>
+<arg>${verifyPincode}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:33.451363" elapsed="0.151773"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2026-01-30T10:19:33.605528" level="INFO">Argument types are:
+&lt;class 'str'&gt;
+&lt;class 'int'&gt;</msg>
+<arg>${pin}</arg>
+<arg>${data.Pincode}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-01-30T10:19:33.603509" elapsed="0.002206"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:33.765908" level="INFO">${inputCurrency} = Euro</msg>
+<var>${inputCurrency}</var>
+<arg>${verifyCurrency}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:33.606014" elapsed="0.160012"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${inputCurrency}</arg>
+<arg>${data.Currency}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-01-30T10:19:33.766372" elapsed="0.001264"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:33.906972" level="INFO">${inputMode} = Forex Card</msg>
+<var>${inputMode}</var>
+<arg>${verifyMode}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:33.767836" elapsed="0.139298"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${inputMode}</arg>
+<arg>${data.Mode}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-01-30T10:19:33.907660" elapsed="0.003858"/>
+</kw>
+<kw name="Get Value" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:34.045926" level="INFO">${inputAmount} = 1,000</msg>
+<var>${inputAmount}</var>
+<arg>${verifyAmount}</arg>
+<doc>Returns the value attribute of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:33.912032" elapsed="0.134015"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-30T10:19:34.048383" level="INFO">${inputAmount} = 1000</msg>
+<var>${inputAmount}</var>
+<arg>${inputAmount}</arg>
+<arg>,</arg>
+<arg>${EMPTY}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.046442" elapsed="0.002028"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2026-01-30T10:19:34.051061" level="INFO">Argument types are:
+&lt;class 'str'&gt;
+&lt;class 'int'&gt;</msg>
+<arg>${inputAmount}</arg>
+<arg>${data.Amount}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.048893" elapsed="0.002333"/>
+</kw>
+<kw name="Get Value" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:34.194985" level="INFO">${uiINR} = 1,09,837</msg>
+<var>${uiINR}</var>
+<arg>${verifyINRAmount}</arg>
+<doc>Returns the value attribute of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.051579" elapsed="0.143609"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-30T10:19:34.198724" level="INFO">${uiINR} = 109837</msg>
+<var>${uiINR}</var>
+<arg>${uiINR}</arg>
+<arg>,</arg>
+<arg>${EMPTY}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.195684" elapsed="0.003197"/>
+</kw>
+<kw name="Convert To Number" owner="BuiltIn">
+<msg time="2026-01-30T10:19:34.200850" level="INFO">${uiINR} = 109837.0</msg>
+<var>${uiINR}</var>
+<arg>${uiINR}</arg>
+<doc>Converts the given item to a floating point number.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.199498" elapsed="0.001499"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:34.202179" level="INFO">Clicking element '//div[@id="offer-persuasion"]//child::img[@alt="image-tag" and @width="20px"]'.</msg>
+<arg>${infoButton}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.201598" elapsed="0.270767"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${liveRate}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.472952" elapsed="0.143503"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:34.767309" level="INFO">${liveRateText} = LIVE Rate: ₹109.8367</msg>
+<var>${liveRateText}</var>
+<arg>${liveRate}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.616956" elapsed="0.150493"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-30T10:19:34.768761" level="INFO">LIVE RATE TEXT: LIVE Rate: ₹109.8367</msg>
+<arg>LIVE RATE TEXT: ${liveRateText}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.767881" elapsed="0.001018"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-01-30T10:19:34.769888" level="INFO">Length is 20.</msg>
+<arg>${liveRateText}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.769212" elapsed="0.000800"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-30T10:19:34.772189" level="INFO">${rate} = 109.8367</msg>
+<var>${rate}</var>
+<arg>${liveRateText}</arg>
+<arg>LIVE Rate: ₹</arg>
+<arg>${EMPTY}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.770303" elapsed="0.001967"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2026-01-30T10:19:34.773087" level="INFO">${rate} = 109.8367</msg>
+<var>${rate}</var>
+<arg>${rate}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.772593" elapsed="0.000569"/>
+</kw>
+<kw name="Convert To Number" owner="BuiltIn">
+<msg time="2026-01-30T10:19:34.774284" level="INFO">${rate} = 109.8367</msg>
+<var>${rate}</var>
+<arg>${rate}</arg>
+<doc>Converts the given item to a floating point number.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.773455" elapsed="0.000909"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-01-30T10:19:34.777571" level="INFO">${actualValue} = 109837.0</msg>
+<var>${actualValue}</var>
+<arg>round(${data.Amount} * ${rate}, 0)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.774670" elapsed="0.003005"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-01-30T10:19:34.779113" level="INFO">${uiINR} = 109837.0</msg>
+<var>${uiINR}</var>
+<arg>round(${uiINR}, 0)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.778071" elapsed="0.001144"/>
+</kw>
+<kw name="Should Be Equal As Numbers" owner="BuiltIn">
+<arg>${actualValue}</arg>
+<arg>${uiINR}</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.779601" elapsed="0.000887"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${closeVerifyAmountButton}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.780910" elapsed="0.144799"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:34.926499" level="INFO">Clicking element '//div[@data-testid="OFFER_PERSUASION_BOTTOMSHEET"]//child::img[@width="32px"]'.</msg>
+<arg>${closeVerifyAmountButton}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:34.926137" elapsed="0.216451"/>
+</kw>
+<arg>${my_dict}</arg>
+<doc>This keyword verifies the input values for Pincode, Currency, Mode, and Amount.</doc>
+<status status="PASS" start="2026-01-30T10:19:33.450509" elapsed="1.692368"/>
+</kw>
+<kw name="Add Country and Enter Date" owner="forex_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:35.145275" level="INFO">Clicking button '//button[@class="sc-ff0b9c23-0 hLMnkC sc-738e24ea-2 gwySPD"]'.</msg>
+<arg>${buy_Button}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:35.144633" elapsed="0.428054"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${addCountry_Button}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:35.573040" elapsed="1.306277"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:36.880252" level="INFO">Clicking button '//button[@class="sc-99cb2240-0 gAJOmk"]'.</msg>
+<arg>${addCountry_Button}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:36.879733" elapsed="0.433364"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${select_Country}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:37.313561" elapsed="0.128109"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:37.442597" level="INFO">Clicking element '//div[@class="sc-27f99fc3-6 hKdvjl"]//child::button'.</msg>
+<arg>${select_Country}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:37.442033" elapsed="0.208728"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${departure_Date}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-01-30T10:19:37.651251" elapsed="0.407590"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${departure_Date}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:38.059330" elapsed="0.125261"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:38.185882" level="INFO">Clicking element '//span[text()="DEPARTURE DATE"]//parent::p//parent::div'.</msg>
+<arg>${departure_Date}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:38.185632" elapsed="0.254158"/>
+</kw>
+<arg>5x</arg>
+<arg>2s</arg>
+<arg>Click Element</arg>
+<arg>${departure_Date}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-01-30T10:19:38.185039" elapsed="0.254944"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-01-30T10:19:38.441571" level="INFO">${date_str} = Mon Feb 09 2026</msg>
+<var>${date_str}</var>
+<arg>${data.Date}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-01-30T10:19:38.440222" elapsed="0.001413"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-30T10:19:38.442178" level="INFO">${final_xpath} = //div[@role='gridcell' and @aria-label='Mon Feb 09 2026']</msg>
+<var>${final_xpath}</var>
+<arg>${select_Date}</arg>
+<arg>%s</arg>
+<arg>${date_str}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-30T10:19:38.441853" elapsed="0.000372"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${final_xpath}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:38.442582" elapsed="0.134391"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${final_xpath}</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-01-30T10:19:38.577297" elapsed="0.189422"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${final_xpath}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-01-30T10:19:38.767137" elapsed="0.402857"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:39.171539" level="INFO">Clicking element '//div[@role='gridcell' and @aria-label='Mon Feb 09 2026']'.</msg>
+<arg>${final_xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:39.170714" elapsed="0.200734"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${finalContinue}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:39.371829" elapsed="0.129052"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${finalContinue}</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-01-30T10:19:39.501232" elapsed="0.185079"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${finalContinue}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-01-30T10:19:39.686737" elapsed="0.416499"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:40.104312" level="INFO">Clicking element '//button[@class="sc-ff0b9c23-0 kenbVO sc-b2dc2812-1 cfJxKX"]'.</msg>
+<arg>${finalContinue}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:40.103729" elapsed="0.265759"/>
+</kw>
+<arg>${my_dict}</arg>
+<doc>This will add country name and then select departure date and click final continue button</doc>
+<status status="PASS" start="2026-01-30T10:19:35.143768" elapsed="5.225989"/>
+</kw>
+<arg>TC_ID=TC01</arg>
+<status status="PASS" start="2026-01-30T10:19:22.223916" elapsed="18.146005"/>
+</kw>
+<kw name="Close the app" owner="forex_keywords" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-01-30T10:19:40.371641" elapsed="2.596432"/>
+</kw>
+<status status="PASS" start="2026-01-30T10:19:40.370994" elapsed="2.597513"/>
+</kw>
+<status status="PASS" start="2026-01-30T10:19:18.762849" elapsed="24.206408"/>
+</test>
+<test id="s1-t2" name="Forex Flow With Data" line="36">
+<kw name="Open Browser To App" owner="forex_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:42.978183" level="INFO">Opening browser 'Chrome' to base url 'https://www.makemytrip.com/'.</msg>
+<arg>https://www.makemytrip.com/</arg>
+<arg>Chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-30T10:19:42.977749" elapsed="3.261091"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.05s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-01-30T10:19:46.239228" elapsed="0.000483"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-01-30T10:19:46.239961" elapsed="0.126361"/>
+</kw>
+<status status="PASS" start="2026-01-30T10:19:42.976954" elapsed="3.389629"/>
+</kw>
+<kw name="Forex Flow">
+<kw name="Fetch Testdata By Id" owner="utils">
+<msg time="2026-01-30T10:19:46.382613" level="INFO">${forex} = {'TC_ID': 'TC02', 'Pincode': 400001, 'Currency': 'Euro', 'Mode': 'Notes', 'Amount': 1200, 'Date': 'Tue Feb 10 2026'}</msg>
+<var>${forex}</var>
+<arg>${DEV_TD}${/}forex_data.xlsx</arg>
+<arg>${SHEET_NAME}</arg>
+<arg>${TC_ID}</arg>
+<status status="PASS" start="2026-01-30T10:19:46.367737" elapsed="0.015061"/>
+</kw>
+<kw name="Create Dict With Dot Access" owner="utils">
+<msg time="2026-01-30T10:19:46.384001" level="INFO">${my_dict} = {'TC_ID': 'TC02', 'Pincode': 400001, 'Currency': 'Euro', 'Mode': 'Notes', 'Amount': 1200, 'Date': 'Tue Feb 10 2026'}</msg>
+<var>${my_dict}</var>
+<arg>${forex}</arg>
+<doc>Convert dictionary to object with dot notation access for Robot Framework</doc>
+<status status="PASS" start="2026-01-30T10:19:46.383455" elapsed="0.000607"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${my_dict}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-01-30T10:19:46.384521" elapsed="0.000637"/>
+</kw>
+<kw name="Minimize The Login and Bot PopUp and Click On Forex Icon" owner="forex_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${close_IconPath}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:46.386504" elapsed="0.534233"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:46.922150" level="INFO">Clicking element '//span[@data-cy="closeModal"]'.</msg>
+<arg>${close_IconPath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:46.921382" elapsed="0.473831"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${bot_close_icon}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:47.396715" elapsed="1.225018"/>
+</kw>
+<msg time="2026-01-30T10:19:48.622139" level="INFO">${status} = True</msg>
+<var>${status}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${bot_close_icon}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-30T10:19:47.395789" elapsed="1.226434"/>
+</kw>
+<if>
+<branch type="IF" condition="${status}">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:48.623595" level="INFO">Clicking element '//img[contains(@src,'close-icon.png')]//parent::div'.</msg>
+<arg>${bot_close_icon}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:48.623004" elapsed="0.314687"/>
+</kw>
+<status status="PASS" start="2026-01-30T10:19:48.622533" elapsed="0.316461"/>
+</branch>
+<status status="PASS" start="2026-01-30T10:19:48.622459" elapsed="0.317220"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${forex_path}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:48.940421" elapsed="0.164600"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:49.106320" level="INFO">Clicking element '//li[@class="menu_Forex"]'.</msg>
+<arg>${forex_path}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:49.105602" elapsed="0.360292"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-01-30T10:19:52.467576" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-01-30T10:19:49.466340" elapsed="3.001517"/>
+</kw>
+<status status="PASS" start="2026-01-30T10:19:46.385807" elapsed="6.082328"/>
+</kw>
+<kw name="Enter Pincode Currency Mode of Forex and Amount" owner="forex_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${inputFromCity_path}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:52.469716" elapsed="0.154597"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:52.626168" level="INFO">Clicking element '//div[@class="sc-be91b02f-1 iWSwUv"]'.</msg>
+<arg>${inputFromCity_path}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:52.624761" elapsed="0.298218"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:52.924592" level="INFO">Typing text '400001' into text field '//div[@class="sc-61426e08-4 SUDWm"]//child::input'.</msg>
+<arg>${pincode_path}</arg>
+<arg>${data.Pincode}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:52.923268" elapsed="0.359456"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${currency_path}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:53.283270" elapsed="0.172736"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:53.457015" level="INFO">Clicking element '//div[@class="sc-fee2d5d5-1 ebfCkO"]'.</msg>
+<arg>${currency_path}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:53.456507" elapsed="0.398114"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${currency_listpath}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:53.855133" elapsed="0.197240"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:54.054659" level="INFO">Typing text 'Euro' into text field '//input[@class="sc-c38834c4-1 jBPFPQ"]'.</msg>
+<arg>${currency_listpath}</arg>
+<arg>${data.Currency}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:54.052819" elapsed="0.378250"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//div[normalize-space()='${data.Currency}']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:54.431562" elapsed="0.156831"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:54.591122" level="INFO">Clicking element 'xpath=//div[normalize-space()='Euro']'.</msg>
+<arg>xpath=//div[normalize-space()='${data.Currency}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:54.588959" elapsed="0.249637"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${buy_path}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:54.839101" elapsed="0.148023"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:54.988184" level="INFO">Clicking element '//div[@class="sc-5ef66fa7-2 ehUoHg"]'.</msg>
+<arg>${buy_path}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:54.987630" elapsed="0.268240"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2026-01-30T10:19:55.259668" level="FAIL">Notes != Card</msg>
+<arg>${data.Mode}</arg>
+<arg>Card</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="FAIL" start="2026-01-30T10:19:55.257251" elapsed="0.002835">Notes != Card</status>
+</kw>
+<msg time="2026-01-30T10:19:55.260411" level="INFO">${res} = False</msg>
+<var>${res}</var>
+<arg>Should Be Equal As Strings</arg>
+<arg>${data.Mode}</arg>
+<arg>Card</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-30T10:19:55.256360" elapsed="0.004117"/>
+</kw>
+<if>
+<branch type="IF" condition="${res}">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${currency_card}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-01-30T10:19:55.261266" elapsed="0.000111"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>${currency_card}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-01-30T10:19:55.261697" elapsed="0.000085"/>
+</kw>
+<status status="NOT RUN" start="2026-01-30T10:19:55.260916" elapsed="0.001065"/>
+</branch>
+<branch type="ELSE">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${currency_notes}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:55.262451" elapsed="0.143669"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:55.407623" level="INFO">Clicking element '//div[@class="sc-5ef66fa7-3 vbwRi"]//child::p[contains(normalize-space(),"Genuine")]'.</msg>
+<arg>${currency_notes}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:55.406846" elapsed="0.253334"/>
+</kw>
+<status status="PASS" start="2026-01-30T10:19:55.262141" elapsed="0.398390"/>
+</branch>
+<status status="PASS" start="2026-01-30T10:19:55.260858" elapsed="0.399806"/>
+</if>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${amount_EntryField}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:55.660978" elapsed="0.148905"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:55.812667" level="INFO">Typing text '1200' into text field '//input[@class="sc-f244a537-0 haJlCg"]'.</msg>
+<arg>${amount_EntryField}</arg>
+<arg>${data.Amount}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:55.810485" elapsed="0.338465"/>
+</kw>
+<arg>${my_dict}</arg>
+<doc>This will click on the from city button and enter pincode, currency, mode of forex (notes/card), and amount, then click buy</doc>
+<status status="PASS" start="2026-01-30T10:19:52.468860" elapsed="3.680402"/>
+</kw>
+<kw name="Verify the input values for Pincode Currency Mode and Amount" owner="forex_keywords">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:56.304847" level="INFO">${pin} = 400001</msg>
+<var>${pin}</var>
+<arg>${verifyPincode}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.150675" elapsed="0.154308"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2026-01-30T10:19:56.307766" level="INFO">Argument types are:
+&lt;class 'str'&gt;
+&lt;class 'int'&gt;</msg>
+<arg>${pin}</arg>
+<arg>${data.Pincode}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.305397" elapsed="0.002547"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:56.463490" level="INFO">${inputCurrency} = Euro</msg>
+<var>${inputCurrency}</var>
+<arg>${verifyCurrency}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.308319" elapsed="0.155303"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${inputCurrency}</arg>
+<arg>${data.Currency}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.464007" elapsed="0.002071"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:56.606968" level="INFO">${inputMode} = Currency Notes</msg>
+<var>${inputMode}</var>
+<arg>${verifyMode}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.466426" elapsed="0.140710"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${inputMode}</arg>
+<arg>${data.Mode}</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.607591" elapsed="0.003243"/>
+</kw>
+<kw name="Get Value" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:56.753938" level="INFO">${inputAmount} = 1,200</msg>
+<var>${inputAmount}</var>
+<arg>${verifyAmount}</arg>
+<doc>Returns the value attribute of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.611450" elapsed="0.142623"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-30T10:19:56.756171" level="INFO">${inputAmount} = 1200</msg>
+<var>${inputAmount}</var>
+<arg>${inputAmount}</arg>
+<arg>,</arg>
+<arg>${EMPTY}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.754473" elapsed="0.001796"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2026-01-30T10:19:56.757984" level="INFO">Argument types are:
+&lt;class 'str'&gt;
+&lt;class 'int'&gt;</msg>
+<arg>${inputAmount}</arg>
+<arg>${data.Amount}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.756589" elapsed="0.001733"/>
+</kw>
+<kw name="Get Value" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:56.888771" level="INFO">${uiINR} = 1,32,966</msg>
+<var>${uiINR}</var>
+<arg>${verifyINRAmount}</arg>
+<doc>Returns the value attribute of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.758638" elapsed="0.130218"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-30T10:19:56.890263" level="INFO">${uiINR} = 132966</msg>
+<var>${uiINR}</var>
+<arg>${uiINR}</arg>
+<arg>,</arg>
+<arg>${EMPTY}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.889121" elapsed="0.001205"/>
+</kw>
+<kw name="Convert To Number" owner="BuiltIn">
+<msg time="2026-01-30T10:19:56.895033" level="INFO">${uiINR} = 132966.0</msg>
+<var>${uiINR}</var>
+<arg>${uiINR}</arg>
+<doc>Converts the given item to a floating point number.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.890559" elapsed="0.004539"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:56.895825" level="INFO">Clicking element '//div[@id="offer-persuasion"]//child::img[@alt="image-tag" and @width="20px"]'.</msg>
+<arg>${infoButton}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.895417" elapsed="0.290335"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${liveRate}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.186431" elapsed="0.144709"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:57.457544" level="INFO">${liveRateText} = LIVE Rate: ₹110.8053</msg>
+<var>${liveRateText}</var>
+<arg>${liveRate}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.331573" elapsed="0.126220"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-01-30T10:19:57.458936" level="INFO">LIVE RATE TEXT: LIVE Rate: ₹110.8053</msg>
+<arg>LIVE RATE TEXT: ${liveRateText}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.458251" elapsed="0.000912"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-01-30T10:19:57.460681" level="INFO">Length is 20.</msg>
+<arg>${liveRateText}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.459709" elapsed="0.001078"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-30T10:19:57.464468" level="INFO">${rate} = 110.8053</msg>
+<var>${rate}</var>
+<arg>${liveRateText}</arg>
+<arg>LIVE Rate: ₹</arg>
+<arg>${EMPTY}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.461448" elapsed="0.003124"/>
+</kw>
+<kw name="Strip String" owner="String">
+<msg time="2026-01-30T10:19:57.465323" level="INFO">${rate} = 110.8053</msg>
+<var>${rate}</var>
+<arg>${rate}</arg>
+<doc>Remove leading and/or trailing whitespaces from the given string.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.464993" elapsed="0.000375"/>
+</kw>
+<kw name="Convert To Number" owner="BuiltIn">
+<msg time="2026-01-30T10:19:57.465912" level="INFO">${rate} = 110.8053</msg>
+<var>${rate}</var>
+<arg>${rate}</arg>
+<doc>Converts the given item to a floating point number.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.465531" elapsed="0.000416"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-01-30T10:19:57.468486" level="INFO">${actualValue} = 132966.0</msg>
+<var>${actualValue}</var>
+<arg>round(${data.Amount} * ${rate}, 0)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.466078" elapsed="0.002543"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-01-30T10:19:57.469861" level="INFO">${uiINR} = 132966.0</msg>
+<var>${uiINR}</var>
+<arg>round(${uiINR}, 0)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.468925" elapsed="0.001021"/>
+</kw>
+<kw name="Should Be Equal As Numbers" owner="BuiltIn">
+<arg>${actualValue}</arg>
+<arg>${uiINR}</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.470259" elapsed="0.000799"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${closeVerifyAmountButton}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.471369" elapsed="0.130710"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:57.603053" level="INFO">Clicking element '//div[@data-testid="OFFER_PERSUASION_BOTTOMSHEET"]//child::img[@width="32px"]'.</msg>
+<arg>${closeVerifyAmountButton}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.602548" elapsed="0.199165"/>
+</kw>
+<arg>${my_dict}</arg>
+<doc>This keyword verifies the input values for Pincode, Currency, Mode, and Amount.</doc>
+<status status="PASS" start="2026-01-30T10:19:56.149887" elapsed="1.652106"/>
+</kw>
+<kw name="Add Country and Enter Date" owner="forex_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:19:57.803781" level="INFO">Clicking button '//button[@class="sc-ff0b9c23-0 hLMnkC sc-738e24ea-2 gwySPD"]'.</msg>
+<arg>${buy_Button}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:19:57.803328" elapsed="0.404434"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${addCountry_Button}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:19:58.208174" elapsed="2.289912"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:20:00.499067" level="INFO">Clicking button '//button[@class="sc-99cb2240-0 gAJOmk"]'.</msg>
+<arg>${addCountry_Button}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:20:00.498517" elapsed="0.542186"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${select_Country}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:20:01.041323" elapsed="0.163245"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:20:01.205590" level="INFO">Clicking element '//div[@class="sc-27f99fc3-6 hKdvjl"]//child::button'.</msg>
+<arg>${select_Country}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:20:01.205065" elapsed="0.298645"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${departure_Date}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-01-30T10:20:01.504142" elapsed="0.438052"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${departure_Date}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:20:01.942697" elapsed="0.134603"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:20:02.079703" level="INFO">Clicking element '//span[text()="DEPARTURE DATE"]//parent::p//parent::div'.</msg>
+<arg>${departure_Date}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:20:02.079103" elapsed="0.239524"/>
+</kw>
+<arg>5x</arg>
+<arg>2s</arg>
+<arg>Click Element</arg>
+<arg>${departure_Date}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-01-30T10:20:02.077909" elapsed="0.241011"/>
+</kw>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-01-30T10:20:02.321420" level="INFO">${date_str} = Tue Feb 10 2026</msg>
+<var>${date_str}</var>
+<arg>${data.Date}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-01-30T10:20:02.319266" elapsed="0.002242"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-30T10:20:02.322662" level="INFO">${final_xpath} = //div[@role='gridcell' and @aria-label='Tue Feb 10 2026']</msg>
+<var>${final_xpath}</var>
+<arg>${select_Date}</arg>
+<arg>%s</arg>
+<arg>${date_str}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-30T10:20:02.321818" elapsed="0.000941"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${final_xpath}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:20:02.323116" elapsed="0.141889"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${final_xpath}</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-01-30T10:20:02.465701" elapsed="0.196391"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${final_xpath}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-01-30T10:20:02.662522" elapsed="0.406510"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:20:03.070061" level="INFO">Clicking element '//div[@role='gridcell' and @aria-label='Tue Feb 10 2026']'.</msg>
+<arg>${final_xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:20:03.069497" elapsed="0.202211"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${finalContinue}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-30T10:20:03.272250" elapsed="0.130122"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${finalContinue}</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-01-30T10:20:03.402819" elapsed="0.187800"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>${finalContinue}</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-01-30T10:20:03.591043" elapsed="0.399713"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-30T10:20:03.991666" level="INFO">Clicking element '//button[@class="sc-ff0b9c23-0 kenbVO sc-b2dc2812-1 cfJxKX"]'.</msg>
+<arg>${finalContinue}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-30T10:20:03.991169" elapsed="0.193661"/>
+</kw>
+<arg>${my_dict}</arg>
+<doc>This will add country name and then select departure date and click final continue button</doc>
+<status status="PASS" start="2026-01-30T10:19:57.802545" elapsed="6.382593"/>
+</kw>
+<arg>TC_ID=TC02</arg>
+<status status="PASS" start="2026-01-30T10:19:46.367249" elapsed="17.818075"/>
+</kw>
+<kw name="Close the app" owner="forex_keywords" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-01-30T10:20:04.186440" elapsed="2.607897"/>
+</kw>
+<status status="PASS" start="2026-01-30T10:20:04.186010" elapsed="2.608608"/>
+</kw>
+<status status="PASS" start="2026-01-30T10:19:42.971338" elapsed="23.823808"/>
+</test>
+<status status="PASS" start="2026-01-30T10:19:17.715087" elapsed="49.082418"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Forex TestCases" id="s1" pass="2" fail="0" skip="0">Forex TestCases</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2026-01-30T10:19:42.971643" level="WARN">Multiple tests with name 'Forex Flow With Data' executed in suite 'Forex TestCases'.</msg>
+</errors>
+</robot>
